@@ -55,12 +55,15 @@ for (const d of domains) {
 }
 fs.writeFileSync(path.join(outDir, 'versions-summary.mdx'), summary);
 
-/* --- rutas --- */
-const routeLine = (o) => `\`${o.method.toUpperCase()} ${o.path}\`${o.status === 'legacy-only' ? ' _(legacy)_' : ''}`;
-let routes = HEADER + '| Servicio | Leer (GET) | Crear / actualizar / eliminar |\n|---|---|---|\n';
+/* --- rutas: un acordeón por servicio --- */
+const ORDER = ['get', 'post', 'put', 'patch', 'delete'];
+const rowOf = (o) => `| \`${o.method.toUpperCase()}\` | \`${o.path}\` | ${badge(o)} |`;
+let routes = HEADER + '<AccordionGroup>\n';
 for (const d of domains) {
-  routes += `| **${d.name}** | ${d.read.map(routeLine).join('<br />') || '—'} | ${d.write.map(routeLine).join('<br />') || '—'} |\n`;
+  const rows = [...d.read, ...d.write].sort((x, y) => x.path.localeCompare(y.path) || ORDER.indexOf(x.method) - ORDER.indexOf(y.method));
+  routes += `\n<Accordion title="${d.name}">\n\n| Método | Ruta | Versión |\n|---|---|---|\n${rows.map(rowOf).join('\n')}\n\n</Accordion>\n`;
 }
+routes += '\n</AccordionGroup>\n';
 fs.writeFileSync(path.join(outDir, 'versions-routes.mdx'), routes);
 
 /* --- por dominio --- */

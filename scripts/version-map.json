@@ -2,28 +2,241 @@
   "_doc": "Fuente única para agrupar el spec por dominio. Los recursos salen del path (no de las carpetas de Postman). Si aparece un recurso que no está acá, el Action falla y avisa.",
   "legacyGroup": "Legacy (reemplazados por v3)",
   "exclude": {
-    "resources": ["assignments"],
-    "pathContains": ["/_profiler"]
+    "resources": [
+      "assignments"
+    ],
+    "pathContains": [
+      "/_profiler"
+    ]
   },
   "resourceAlias": {
     "workOrders": "work_orders",
     "workOrdersGroup": "work_orders_group"
   },
-  "keepAsRecommended": ["login", "refresh", "workOrders", "workOrdersGroup"],
+  "keepAsRecommended": [
+    "login",
+    "refresh",
+    "workOrders",
+    "workOrdersGroup"
+  ],
   "domains": [
-    { "name": "Autenticación", "slug": "autenticacion", "resources": ["login", "refresh"] },
-    { "name": "Órdenes de Trabajo", "slug": "ordenes-de-trabajo", "resources": ["work_orders", "work_orders_group", "workOrders", "workOrdersGroup", "activity_statuses", "application_order_labour_types", "work_order_labour_type_attributes", "work_order_labour_type_categories"] },
-    { "name": "Productores", "slug": "productores", "resources": ["farmers"] },
-    { "name": "Establecimientos", "slug": "establecimientos", "resources": ["establishments", "establishment_contours"] },
-    { "name": "Lotes", "slug": "lotes", "resources": ["plots", "plot_states"] },
-    { "name": "Campañas", "slug": "campanas", "resources": ["campaigns", "master_campaigns", "master_campaign_cycles", "planting_times"] },
-    { "name": "Lotes externos", "slug": "lotes-externos", "resources": ["external_systems", "external_plots_associations"] },
-    { "name": "Datos maestros", "slug": "datos-maestros", "resources": ["active_ingredients", "applicators", "companies", "components", "cultivations", "formulated_uses", "formulateds", "formulation_types", "machines", "units", "voucher_types"] },
-    { "name": "Depósitos", "slug": "depositos", "resources": ["warehouses"] },
-    { "name": "Scouting y Monitoreo", "slug": "scouting", "resources": ["scouting", "scouting_measures", "adversity", "adversity_categories", "adversity_kinds", "hydric_states", "phenological_states", "waypoints", "fertilization_control", "planting_control", "plant_stand_control"] },
-    { "name": "Avances", "slug": "avances", "resources": ["progress_report", "planting_progress", "harvest_progress"] },
-    { "name": "Silobolsas", "slug": "silobolsas", "resources": ["silobags", "silobag_campaigns", "silobag_scoutings"] },
-    { "name": "Clima e IoT", "slug": "clima-iot", "resources": ["devices", "device_events", "device_event_measure_thresholds", "device_event_protocols", "device_event_protocol_results", "device_event_samples", "device_event_sample_groups", "climatic_factors", "weather_anomaly", "weather_anomaly_types"] },
-    { "name": "Etiquetas", "slug": "etiquetas", "resources": ["tags", "tag_associations"] }
-  ]
+    {
+      "name": "Autenticación",
+      "slug": "autenticacion",
+      "resources": [
+        "login",
+        "refresh"
+      ]
+    },
+    {
+      "name": "Órdenes de Trabajo",
+      "slug": "ordenes-de-trabajo",
+      "resources": [
+        "work_orders",
+        "work_orders_group",
+        "workOrders",
+        "workOrdersGroup",
+        "activity_statuses",
+        "application_order_labour_types",
+        "work_order_labour_type_attributes",
+        "work_order_labour_type_categories"
+      ]
+    },
+    {
+      "name": "Productores",
+      "slug": "productores",
+      "resources": [
+        "farmers"
+      ]
+    },
+    {
+      "name": "Establecimientos",
+      "slug": "establecimientos",
+      "resources": [
+        "establishments",
+        "establishment_contours"
+      ]
+    },
+    {
+      "name": "Lotes",
+      "slug": "lotes",
+      "resources": [
+        "plots",
+        "plot_states"
+      ]
+    },
+    {
+      "name": "Campañas",
+      "slug": "campanas",
+      "resources": [
+        "campaigns",
+        "master_campaigns",
+        "master_campaign_cycles",
+        "planting_times"
+      ]
+    },
+    {
+      "name": "Lotes externos",
+      "slug": "lotes-externos",
+      "resources": [
+        "external_systems",
+        "external_plots_associations"
+      ]
+    },
+    {
+      "name": "Datos maestros",
+      "slug": "datos-maestros",
+      "resources": [
+        "active_ingredients",
+        "applicators",
+        "companies",
+        "components",
+        "cultivations",
+        "formulated_uses",
+        "formulateds",
+        "formulation_types",
+        "machines",
+        "units",
+        "voucher_types"
+      ]
+    },
+    {
+      "name": "Depósitos",
+      "slug": "depositos",
+      "resources": [
+        "warehouses"
+      ]
+    },
+    {
+      "name": "Scouting y Monitoreo",
+      "slug": "scouting",
+      "resources": [
+        "scouting",
+        "scouting_measures",
+        "adversity",
+        "adversity_categories",
+        "adversity_kinds",
+        "hydric_states",
+        "phenological_states",
+        "waypoints",
+        "fertilization_control",
+        "planting_control",
+        "plant_stand_control"
+      ]
+    },
+    {
+      "name": "Avances",
+      "slug": "avances",
+      "resources": [
+        "progress_report",
+        "planting_progress",
+        "harvest_progress"
+      ]
+    },
+    {
+      "name": "Silobolsas",
+      "slug": "silobolsas",
+      "resources": [
+        "silobags",
+        "silobag_campaigns",
+        "silobag_scoutings"
+      ]
+    },
+    {
+      "name": "Clima e IoT",
+      "slug": "clima-iot",
+      "resources": [
+        "devices",
+        "device_events",
+        "device_event_measure_thresholds",
+        "device_event_protocols",
+        "device_event_protocol_results",
+        "device_event_samples",
+        "device_event_sample_groups",
+        "climatic_factors",
+        "weather_anomaly",
+        "weather_anomaly_types"
+      ]
+    },
+    {
+      "name": "Etiquetas",
+      "slug": "etiquetas",
+      "resources": [
+        "tags",
+        "tag_associations"
+      ]
+    }
+  ],
+  "resourceLabels": {
+    "login": "Login",
+    "refresh": "Refresh token",
+    "work_orders": "Órdenes de Trabajo",
+    "workOrders": "Órdenes de Trabajo",
+    "workOrdersGroup": "Órdenes de Trabajo (grupo)",
+    "activity_statuses": "Estados de actividad",
+    "application_order_labour_types": "Tipos de labor",
+    "work_order_labour_type_attributes": "Atributos de tipo de labor",
+    "work_order_labour_type_categories": "Categorías de tipo de labor",
+    "farmers": "Productores",
+    "establishments": "Establecimientos",
+    "establishment_contours": "Contornos",
+    "plots": "Lotes",
+    "plot_states": "Estados de lote",
+    "campaigns": "Campañas",
+    "master_campaigns": "Campañas maestras",
+    "master_campaign_cycles": "Ciclos de campaña",
+    "planting_times": "Épocas de siembra",
+    "external_systems": "Sistemas externos",
+    "external_plots_associations": "Asociaciones de lotes externos",
+    "active_ingredients": "Principios activos",
+    "applicators": "Aplicadores",
+    "companies": "Sociedades",
+    "components": "Componentes",
+    "cultivations": "Cultivos",
+    "formulated_uses": "Usos de formulados",
+    "formulateds": "Formulados",
+    "formulation_types": "Tipos de formulación",
+    "machines": "Máquinas",
+    "units": "Unidades",
+    "voucher_types": "Tipos de comprobante",
+    "warehouses": "Depósitos",
+    "scouting": "Scouting",
+    "scouting_measures": "Medidas de scouting",
+    "adversity": "Adversidades",
+    "adversity_categories": "Categorías de adversidad",
+    "adversity_kinds": "Tipos de adversidad",
+    "hydric_states": "Estados hídricos",
+    "phenological_states": "Estados fenológicos",
+    "waypoints": "Waypoints",
+    "fertilization_control": "Control de fertilización",
+    "planting_control": "Control de siembra",
+    "plant_stand_control": "Control de stand de plantas",
+    "progress_report": "Avances",
+    "planting_progress": "Avance de siembra",
+    "harvest_progress": "Avance de cosecha",
+    "silobags": "Silobolsas",
+    "silobag_campaigns": "Campañas de silobolsa",
+    "silobag_scoutings": "Monitoreos de silobolsa",
+    "devices": "Dispositivos",
+    "device_events": "Eventos de dispositivo",
+    "device_event_measure_thresholds": "Umbrales de medida",
+    "device_event_protocols": "Protocolos de evento",
+    "device_event_protocol_results": "Resultados de protocolo",
+    "device_event_samples": "Muestras de evento",
+    "device_event_sample_groups": "Grupos de muestras",
+    "climatic_factors": "Factores climáticos",
+    "weather_anomaly": "Anomalías climáticas",
+    "weather_anomaly_types": "Tipos de anomalía climática",
+    "tags": "Etiquetas",
+    "tag_associations": "Asociaciones de etiquetas"
+  },
+  "actionLabels": {
+    "list": "Listar",
+    "listado": "Listar",
+    "detail": "Detalle",
+    "create": "Crear",
+    "edit": "Editar",
+    "update": "Editar",
+    "delete": "Eliminar"
+  }
 }

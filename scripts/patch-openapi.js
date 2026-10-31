@@ -109,6 +109,7 @@ for (const o of ops) {
 }
 
 /* ---------- 4/5. limpiar y reescribir cada operación ---------- */
+const missingLabels = new Set();
 const NOTE_RE = /^\*\*Versión:\*\*[^\n]*(\n\n|$)/;
 const SUFFIX_RE = / · v\d+( integración)?$/;
 const STATUS_TEXT = {
@@ -127,10 +128,14 @@ for (const o of ops) {
     }
     if (resp.content && LEAK.test(JSON.stringify(resp.content))) delete resp.content;
   }
-  // summary con versión
+  // summary legible: "Recurso · Acción · versión" (Postman solo trae "List", "Edit", etc.)
   const label = V.versionLabel(o.info);
-  const baseSummary = (op.summary || '').replace(SUFFIX_RE, '');
-  op.summary = `${baseSummary} · ${label}`;
+  if (!op['x-sima-summary']) op['x-sima-summary'] = (op.summary || '').replace(SUFFIX_RE, '');
+  const action = V.MAP.actionLabels[op['x-sima-summary'].trim().toLowerCase()] || op['x-sima-summary'];
+  const resLabel = V.MAP.resourceLabels[o.info.resource];
+  if (!resLabel) missingLabels.add(o.info.resource);
+  const resName = resLabel || o.info.resource.replace(/_/g, ' ');
+  op.summary = `${resName} · ${action} · ${label}`;
   // nota de versión al inicio de la descripción
   const desc = (op.description || '').replace(NOTE_RE, '');
   op.description = `**Versión:** ${label} · ${STATUS_TEXT[o.status]}\n\n${desc}`.trimEnd();
@@ -176,6 +181,7 @@ spec.tags = [
   ...(used.has(V.MAP.legacyGroup) ? [{ name: V.MAP.legacyGroup, description: 'Endpoints v1/v2 que ya tienen reemplazo. No los uses en integraciones nuevas.' }] : []),
 ];
 
+if (missingLabels.size) console.warn('⚠ Recursos sin etiqueta en resourceLabels (se usa el nombre técnico): ' + [...missingLabels].join(', '));
 fs.writeFileSync(specPath, YAML.stringify(spec, { lineWidth: 0 }));
 console.log(`openapi.yaml patched successfully (${ops.length} operaciones, ${excluded.length} excluidas)`);
 excluded.forEach((e) => console.log('  excluida: ' + e));

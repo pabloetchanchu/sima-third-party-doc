@@ -1,17 +1,237 @@
 {/* Generado por scripts/generate-version-snippets.js — no editar a mano */}
-| Servicio | Leer (GET) | Crear / actualizar / eliminar |
+<AccordionGroup>
+
+<Accordion title="Autenticación">
+
+| Método | Ruta | Versión |
 |---|---|---|
-| **Autenticación** | — | `POST /api/v2/login`<br />`POST /api/v2/refresh` |
-| **Órdenes de Trabajo** | `GET /api/v3/third_party/activity_statuses`<br />`GET /api/v3/third_party/application_order_labour_types`<br />`GET /api/v3/third_party/application_order_labour_types/{new_application_order_labour_type_id}`<br />`GET /api/v3/third_party/work_order_labour_type_categories`<br />`GET /api/v3/third_party/work_order_labour_type_categories/{id}`<br />`GET /api/v3/third_party/work_orders`<br />`GET /api/v2/third_party/work_order_labour_type_attributes` _(legacy)_<br />`GET /api/v2/third_party/work_order_labour_type_attributes/{id}` _(legacy)_<br />`GET /integration/api/v1/workOrders/{id}` | `POST /api/v3/third_party/application_order_labour_types`<br />`PATCH /api/v3/third_party/application_order_labour_types/{labour_type_id}`<br />`DELETE /api/v3/third_party/application_order_labour_types/{labour_type_id}`<br />`POST /api/v3/third_party/work_orders/{wo_id}/additional_info`<br />`POST /integration/api/v1/workOrders`<br />`PATCH /integration/api/v1/workOrders/{id}`<br />`DELETE /integration/api/v1/workOrders/{id}`<br />`DELETE /integration/api/v1/workOrdersGroup` |
-| **Productores** | `GET /api/v3/third_party/farmers`<br />`GET /api/v3/third_party/farmers/{new_farmer}` | `POST /api/v3/third_party/farmers`<br />`PATCH /api/v3/third_party/farmers/{new_farmer}`<br />`DELETE /api/v3/third_party/farmers/{new_farmer}`<br />`PATCH /api/v3/third_party/farmers/{new_farmer}/active` |
-| **Establecimientos** | `GET /api/v3/third_party/establishment_contours`<br />`GET /api/v3/third_party/establishments`<br />`GET /api/v3/third_party/establishments/{new_establishment}/contour`<br />`GET /api/v3/third_party/establishments/{new_establishment}/contour/export/geojson`<br />`GET /api/v3/third_party/establishments/{new_establishment}/contour/export/kml`<br />`GET /api/v2/third_party/establishments/{new_establishment}` _(legacy)_ | `POST /api/v3/third_party/establishments`<br />`PATCH /api/v3/third_party/establishments/{new_establishment}`<br />`DELETE /api/v3/third_party/establishments/{new_establishment}`<br />`PUT /api/v3/third_party/establishments/{new_establishment}/contour`<br />`POST /api/v3/third_party/establishments/{new_establishment}/contour/import` |
-| **Lotes** | `GET /api/v3/third_party/plot_states`<br />`GET /api/v2/plots` _(legacy)_<br />`GET /api/v2/third_party/plots` _(legacy)_<br />`GET /api/v2/third_party/plots/{id}` _(legacy)_ | `POST /api/v3/third_party/plots`<br />`PATCH /api/v3/third_party/plots/{new_plot}`<br />`DELETE /api/v3/third_party/plots/{new_plot}` |
-| **Campañas** | `GET /api/v3/third_party/campaigns`<br />`GET /api/v3/third_party/master_campaign_cycles`<br />`GET /api/v3/third_party/master_campaign_cycles/{cycle_id}`<br />`GET /api/v3/third_party/master_campaigns`<br />`GET /api/v3/third_party/planting_times`<br />`GET /api/v2/third_party/campaigns/{id}` _(legacy)_<br />`GET /api/v2/third_party/campaigns/update_objective_yield/jobs` _(legacy)_<br />`GET /api/v2/third_party/master_campaigns/{id}` _(legacy)_<br />`GET /api/v2/third_party/planting_times/{id}` _(legacy)_ | `POST /api/v3/third_party/campaigns`<br />`PATCH /api/v3/third_party/campaigns/{new_campaign}`<br />`DELETE /api/v3/third_party/campaigns/{new_campaign}`<br />`POST /api/v3/third_party/master_campaigns`<br />`PATCH /api/v3/third_party/master_campaigns/{master_campaign_id}`<br />`DELETE /api/v3/third_party/master_campaigns/{master_campaign_id}`<br />`POST /api/v2/third_party/campaigns/update_objective_yield` _(legacy)_ |
-| **Lotes externos** | `GET /api/v3/third_party/external_plots_associations`<br />`GET /api/v3/third_party/external_systems` | — |
-| **Datos maestros** | `GET /api/v3/third_party/applicators`<br />`GET /api/v3/third_party/cultivations`<br />`GET /api/v3/third_party/formulateds`<br />`GET /api/v3/third_party/machines`<br />`GET /api/v3/third_party/units`<br />`GET /api/v2/third_party/active_ingredients` _(legacy)_<br />`GET /api/v2/third_party/active_ingredients/{id}` _(legacy)_<br />`GET /api/v2/third_party/applicators/{id}` _(legacy)_<br />`GET /api/v2/third_party/companies` _(legacy)_<br />`GET /api/v2/third_party/companies/{id}` _(legacy)_<br />`GET /api/v2/third_party/components` _(legacy)_<br />`GET /api/v2/third_party/components/{id}` _(legacy)_<br />`GET /api/v2/third_party/cultivations/{id}` _(legacy)_<br />`GET /api/v2/third_party/formulated_uses` _(legacy)_<br />`GET /api/v2/third_party/formulateds/{id}` _(legacy)_<br />`GET /api/v2/third_party/formulation_types` _(legacy)_<br />`GET /api/v2/third_party/formulation_types/{id}` _(legacy)_<br />`GET /api/v2/third_party/machines/{id}` _(legacy)_<br />`GET /api/v2/third_party/voucher_types` _(legacy)_<br />`GET /api/v2/third_party/voucher_types/{id}` _(legacy)_ | `POST /api/v2/third_party/applicators` _(legacy)_<br />`PUT /api/v2/third_party/applicators/{id}` _(legacy)_<br />`DELETE /api/v2/third_party/applicators/{id}` _(legacy)_ |
-| **Depósitos** | `GET /api/v3/third_party/warehouses`<br />`GET /api/v2/third_party/warehouses/{id}` _(legacy)_ | — |
-| **Scouting y Monitoreo** | `GET /api/v3/third_party/fertilization_control`<br />`GET /api/v3/third_party/hydric_states`<br />`GET /api/v3/third_party/phenological_states`<br />`GET /api/v3/third_party/plant_stand_control`<br />`GET /api/v3/third_party/planting_control`<br />`GET /api/v3/third_party/scouting`<br />`GET /api/v3/third_party/scouting_measures`<br />`GET /api/v3/third_party/scouting_measures/{new_scouting_measure}`<br />`GET /api/v3/third_party/waypoints`<br />`GET /api/v3/third_party/waypoints/{id}`<br />`GET /api/v2/third_party/adversity` _(legacy)_<br />`GET /api/v2/third_party/adversity_categories` _(legacy)_<br />`GET /api/v2/third_party/adversity_kinds` _(legacy)_ | `POST /api/v3/third_party/waypoints` |
-| **Avances** | `GET /api/v3/third_party/harvest_progress`<br />`GET /api/v3/third_party/planting_progress`<br />`GET /api/v3/third_party/progress_report`<br />`GET /api/v3/third_party/progress_report/{progress_report_id}` | `POST /api/v3/third_party/progress_report`<br />`DELETE /api/v3/third_party/progress_report/{progress_report_id}` |
-| **Silobolsas** | `GET /api/v3/third_party/silobag_campaigns`<br />`GET /api/v3/third_party/silobag_campaigns/{new_silobag_campaigns}`<br />`GET /api/v3/third_party/silobag_scoutings`<br />`GET /api/v3/third_party/silobags`<br />`GET /api/v3/third_party/silobags/{new_silobag_id}` | `POST /api/v3/third_party/silobag_campaigns`<br />`PATCH /api/v3/third_party/silobag_campaigns/{new_silobag_campaigns}`<br />`DELETE /api/v3/third_party/silobag_campaigns/{new_silobag_campaigns}`<br />`POST /api/v3/third_party/silobags`<br />`PATCH /api/v3/third_party/silobags/{new_silobags}`<br />`DELETE /api/v3/third_party/silobags/{new_silobags}` |
-| **Clima e IoT** | `GET /api/v3/third_party/climatic_factors`<br />`GET /api/v3/third_party/climatic_factors/{id}`<br />`GET /api/v3/third_party/device_event_measure_thresholds`<br />`GET /api/v3/third_party/device_event_protocol_results`<br />`GET /api/v3/third_party/device_event_protocols`<br />`GET /api/v3/third_party/device_event_protocols/{id}`<br />`GET /api/v3/third_party/device_event_sample_groups`<br />`GET /api/v3/third_party/device_event_samples`<br />`GET /api/v3/third_party/device_events`<br />`GET /api/v3/third_party/devices`<br />`GET /api/v3/third_party/weather_anomaly`<br />`GET /api/v3/third_party/weather_anomaly_types`<br />`GET /api/v3/third_party/weather_anomaly_types/{id}`<br />`GET /api/v3/third_party/weather_anomaly/{id}` | `POST /api/v3/third_party/device_events`<br />`POST /api/v3/third_party/devices` |
-| **Etiquetas** | `GET /api/v3/third_party/tag_associations`<br />`GET /api/v3/third_party/tags` | — |
+| `POST` | `/api/v2/login` | <Badge color="green">v2</Badge> |
+| `POST` | `/api/v2/refresh` | <Badge color="green">v2</Badge> |
+
+</Accordion>
+
+<Accordion title="Órdenes de Trabajo">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/third_party/work_order_labour_type_attributes` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/work_order_labour_type_attributes/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/activity_statuses` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/application_order_labour_types` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/application_order_labour_types` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/application_order_labour_types/{labour_type_id}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/application_order_labour_types/{labour_type_id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/application_order_labour_types/{new_application_order_labour_type_id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/work_order_labour_type_categories` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/work_order_labour_type_categories/{id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/work_orders` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/work_orders/{wo_id}/additional_info` | <Badge color="green">v3</Badge> |
+| `POST` | `/integration/api/v1/workOrders` | <Badge color="blue">v1 integración</Badge> |
+| `GET` | `/integration/api/v1/workOrders/{id}` | <Badge color="blue">v1 integración</Badge> |
+| `PATCH` | `/integration/api/v1/workOrders/{id}` | <Badge color="blue">v1 integración</Badge> |
+| `DELETE` | `/integration/api/v1/workOrders/{id}` | <Badge color="blue">v1 integración</Badge> |
+| `DELETE` | `/integration/api/v1/workOrdersGroup` | <Badge color="blue">v1 integración</Badge> |
+
+</Accordion>
+
+<Accordion title="Productores">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v3/third_party/farmers` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/farmers` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/farmers/{new_farmer}` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/farmers/{new_farmer}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/farmers/{new_farmer}` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/farmers/{new_farmer}/active` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Establecimientos">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/third_party/establishments/{new_establishment}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/establishment_contours` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/establishments` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/establishments` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/establishments/{new_establishment}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/establishments/{new_establishment}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/establishments/{new_establishment}/contour` | <Badge color="green">v3</Badge> |
+| `PUT` | `/api/v3/third_party/establishments/{new_establishment}/contour` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/establishments/{new_establishment}/contour/export/geojson` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/establishments/{new_establishment}/contour/export/kml` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/establishments/{new_establishment}/contour/import` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Lotes">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/plots` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/plots` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/plots/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/plot_states` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/plots` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/plots/{new_plot}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/plots/{new_plot}` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Campañas">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/third_party/campaigns/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `POST` | `/api/v2/third_party/campaigns/update_objective_yield` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/campaigns/update_objective_yield/jobs` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/master_campaigns/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/planting_times/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/campaigns` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/campaigns` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/campaigns/{new_campaign}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/campaigns/{new_campaign}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/master_campaign_cycles` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/master_campaign_cycles/{cycle_id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/master_campaigns` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/master_campaigns` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/master_campaigns/{master_campaign_id}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/master_campaigns/{master_campaign_id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/planting_times` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Lotes externos">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v3/third_party/external_plots_associations` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/external_systems` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Datos maestros">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/third_party/active_ingredients` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/active_ingredients/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `POST` | `/api/v2/third_party/applicators` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/applicators/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `PUT` | `/api/v2/third_party/applicators/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `DELETE` | `/api/v2/third_party/applicators/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/companies` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/companies/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/components` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/components/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/cultivations/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/formulated_uses` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/formulateds/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/formulation_types` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/formulation_types/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/machines/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/voucher_types` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/voucher_types/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/applicators` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/cultivations` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/formulateds` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/machines` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/units` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Depósitos">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/third_party/warehouses/{id}` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/warehouses` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Scouting y Monitoreo">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v2/third_party/adversity` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/adversity_categories` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v2/third_party/adversity_kinds` | <Badge color="orange">v2 legacy</Badge> |
+| `GET` | `/api/v3/third_party/fertilization_control` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/hydric_states` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/phenological_states` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/plant_stand_control` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/planting_control` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/scouting` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/scouting_measures` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/scouting_measures/{new_scouting_measure}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/waypoints` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/waypoints` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/waypoints/{id}` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Avances">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v3/third_party/harvest_progress` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/planting_progress` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/progress_report` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/progress_report` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/progress_report/{progress_report_id}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/progress_report/{progress_report_id}` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Silobolsas">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v3/third_party/silobag_campaigns` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/silobag_campaigns` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/silobag_campaigns/{new_silobag_campaigns}` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/silobag_campaigns/{new_silobag_campaigns}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/silobag_campaigns/{new_silobag_campaigns}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/silobag_scoutings` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/silobags` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/silobags` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/silobags/{new_silobag_id}` | <Badge color="green">v3</Badge> |
+| `PATCH` | `/api/v3/third_party/silobags/{new_silobags}` | <Badge color="green">v3</Badge> |
+| `DELETE` | `/api/v3/third_party/silobags/{new_silobags}` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Clima e IoT">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v3/third_party/climatic_factors` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/climatic_factors/{id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_event_measure_thresholds` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_event_protocol_results` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_event_protocols` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_event_protocols/{id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_event_sample_groups` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_event_samples` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/device_events` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/device_events` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/devices` | <Badge color="green">v3</Badge> |
+| `POST` | `/api/v3/third_party/devices` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/weather_anomaly` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/weather_anomaly_types` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/weather_anomaly_types/{id}` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/weather_anomaly/{id}` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+<Accordion title="Etiquetas">
+
+| Método | Ruta | Versión |
+|---|---|---|
+| `GET` | `/api/v3/third_party/tag_associations` | <Badge color="green">v3</Badge> |
+| `GET` | `/api/v3/third_party/tags` | <Badge color="green">v3</Badge> |
+
+</Accordion>
+
+</AccordionGroup>
