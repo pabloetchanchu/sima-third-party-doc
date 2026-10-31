@@ -1723,17 +1723,21 @@ paths:
                 date_created: '2024-06-25T15:18:19-03:00'
                 date_modified: '2024-06-25T15:18:19-03:00'
                 active: 1
-  /app_dev.php/api/v2/third_party/assignments/from_establishment:
+  /api/v2/third_party/assignments/from_establishment:
     post:
       tags:
         - Version 1 > Assignments - Revisar
       summary: Assignment by Establishment
       requestBody:
         content:
-          '*/*':
+          text/plain:
             schema:
               type: string
-              example: '"{\n    \"establishment_id\": 32,\n    \"user_id\": 17\n}"'
+              example: |-
+                {
+                    "establishment_id": 32,
+                    "user_id": 17
+                }
       parameters:
         - name: X-SIMA-APIKEY
           in: header
@@ -17372,7 +17376,6 @@ paths:
                 next_page: 2
                 total_pages: 957
                 total_items: 4785
-  /app_dev.php/api/v3/third_party/campaigns:
     post:
       tags:
         - Version 3 > Campaign
@@ -50263,7 +50266,7 @@ paths:
                 next_page: 2
                 total_pages: 16
                 total_items: 78
-  /app_dev.php/api/v3/third_party/waypoints:
+  /api/v3/third_party/waypoints:
     get:
       tags:
         - Version 3 > Waypoint
@@ -50649,211 +50652,6 @@ paths:
                           files: {}
                           cookies: {}
                           headers: {}
-  /api/v3/third_party/waypoints/3601620:
-    get:
-      tags:
-        - Version 3 > Waypoint
-      summary: Detail
-      parameters:
-        - name: X-SIMA-APIKEY
-          in: header
-          schema:
-            type: string
-          example: '{{new_api_key}}'
-        - name: X-SIMA-SYSTEM-ID
-          in: header
-          schema:
-            type: string
-          example: '{{system_id}}'
-        - name: Accept
-          in: header
-          schema:
-            type: string
-          example: application/json
-        - name: Content-Type
-          in: header
-          schema:
-            type: string
-          example: application/json
-      responses:
-        '200':
-          description: OK
-          headers:
-            Date:
-              schema:
-                type: string
-                example: Thu, 25 Sep 2025 17:48:47 GMT
-            Server:
-              schema:
-                type: string
-                example: Apache/2.4.54 (Debian)
-            X-Powered-By:
-              schema:
-                type: string
-                example: PHP/7.4.33
-            Cache-Control:
-              schema:
-                type: string
-                example: no-cache, private
-            X-Debug-Token:
-              schema:
-                type: string
-                example: c8954f
-            X-Debug-Token-Link:
-              schema:
-                type: string
-                example: http://localhost:8080/app_dev.php/_profiler/c8954f
-            Vary:
-              schema:
-                type: string
-                example: Accept-Encoding
-            Content-Encoding:
-              schema:
-                type: string
-                example: gzip
-            Content-Length:
-              schema:
-                type: integer
-                example: '403'
-            Connection:
-              schema:
-                type: string
-                example: close
-            Content-Type:
-              schema:
-                type: string
-                example: application/json
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                id: 3601620
-                parent_id: 12528
-                parent_type: trap_scoutings
-                sample_number: 1
-                waypoint_kind: picture
-                lat: '-32.94674683'
-                lon: '-60.66646499'
-                accuracy: '0.000'
-                observations: null
-                file_name: image-tomichicharrita-25912-71744-854.jpg
-                firebase_storage_url: >-
-                  https://firebasestorage.googleapis.com:443/v0/b/project-6552708135977266275.appspot.com/o/waypoints%2F59803%2F72034%2Fimage-tomichicharrita-25912-71744-854.jpg?alt=media&token=34139405-945a-4197-966f-518603e6e5a9
-                date: '2025-09-12T07:17:44-03:00'
-                active: true
-                created_at: '2025-09-12T07:17:58-03:00'
-                modified_at: '2025-09-12T07:17:58-03:00'
-                deleted_at: null
-        '404':
-          description: Not Found
-          headers:
-            Date:
-              schema:
-                type: string
-                example: Thu, 25 Sep 2025 18:01:10 GMT
-            Server:
-              schema:
-                type: string
-                example: Apache/2.4.54 (Debian)
-            X-Powered-By:
-              schema:
-                type: string
-                example: PHP/7.4.33
-            Cache-Control:
-              schema:
-                type: string
-                example: no-cache, private
-            X-Debug-Token:
-              schema:
-                type: string
-                example: edf749
-            X-Debug-Token-Link:
-              schema:
-                type: string
-                example: http://localhost:8080/app_dev.php/_profiler/edf749
-            Content-Length:
-              schema:
-                type: integer
-                example: '1287'
-            Connection:
-              schema:
-                type: string
-                example: close
-            Content-Type:
-              schema:
-                type: string
-                example: application/json
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                error:
-                  code: 404
-                  message: Waypoint con id 99999 no encontrado
-                  exception:
-                    - file: >-
-                        /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/HttpKernel.php
-                      line: 151
-                      function: detail
-                      class: >-
-                        Kodear\ApiBundle\Controller\v3\ThirdParty\WaypointsController
-                      type: '->'
-                      args:
-                        - attributes: {}
-                          request: {}
-                          query: {}
-                          server: {}
-                          files: {}
-                          cookies: {}
-                          headers: {}
-                        - 99999
-                    - file: >-
-                        /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/HttpKernel.php
-                      line: 68
-                      function: handleRaw
-                      class: Symfony\Component\HttpKernel\HttpKernel
-                      type: '->'
-                      args:
-                        - attributes: {}
-                          request: {}
-                          query: {}
-                          server: {}
-                          files: {}
-                          cookies: {}
-                          headers: {}
-                        - 1
-                    - file: >-
-                        /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/Kernel.php
-                      line: 200
-                      function: handle
-                      class: Symfony\Component\HttpKernel\HttpKernel
-                      type: '->'
-                      args:
-                        - attributes: {}
-                          request: {}
-                          query: {}
-                          server: {}
-                          files: {}
-                          cookies: {}
-                          headers: {}
-                        - 1
-                        - true
-                    - file: /var/www/html/web/app_dev.php
-                      line: 15
-                      function: handle
-                      class: Symfony\Component\HttpKernel\Kernel
-                      type: '->'
-                      args:
-                        - attributes: {}
-                          request: {}
-                          query: {}
-                          server: {}
-                          files: {}
-                          cookies: {}
-                          headers: {}
-  /api/v3/third_party/waypoints:
     post:
       tags:
         - Version 3 > Waypoint
@@ -51078,6 +50876,210 @@ paths:
                           files: {}
                           cookies: {}
                           headers: {}
+                    - file: >-
+                        /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/HttpKernel.php
+                      line: 68
+                      function: handleRaw
+                      class: Symfony\Component\HttpKernel\HttpKernel
+                      type: '->'
+                      args:
+                        - attributes: {}
+                          request: {}
+                          query: {}
+                          server: {}
+                          files: {}
+                          cookies: {}
+                          headers: {}
+                        - 1
+                    - file: >-
+                        /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/Kernel.php
+                      line: 200
+                      function: handle
+                      class: Symfony\Component\HttpKernel\HttpKernel
+                      type: '->'
+                      args:
+                        - attributes: {}
+                          request: {}
+                          query: {}
+                          server: {}
+                          files: {}
+                          cookies: {}
+                          headers: {}
+                        - 1
+                        - true
+                    - file: /var/www/html/web/app_dev.php
+                      line: 15
+                      function: handle
+                      class: Symfony\Component\HttpKernel\Kernel
+                      type: '->'
+                      args:
+                        - attributes: {}
+                          request: {}
+                          query: {}
+                          server: {}
+                          files: {}
+                          cookies: {}
+                          headers: {}
+  /api/v3/third_party/waypoints/3601620:
+    get:
+      tags:
+        - Version 3 > Waypoint
+      summary: Detail
+      parameters:
+        - name: X-SIMA-APIKEY
+          in: header
+          schema:
+            type: string
+          example: '{{new_api_key}}'
+        - name: X-SIMA-SYSTEM-ID
+          in: header
+          schema:
+            type: string
+          example: '{{system_id}}'
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        '200':
+          description: OK
+          headers:
+            Date:
+              schema:
+                type: string
+                example: Thu, 25 Sep 2025 17:48:47 GMT
+            Server:
+              schema:
+                type: string
+                example: Apache/2.4.54 (Debian)
+            X-Powered-By:
+              schema:
+                type: string
+                example: PHP/7.4.33
+            Cache-Control:
+              schema:
+                type: string
+                example: no-cache, private
+            X-Debug-Token:
+              schema:
+                type: string
+                example: c8954f
+            X-Debug-Token-Link:
+              schema:
+                type: string
+                example: http://localhost:8080/app_dev.php/_profiler/c8954f
+            Vary:
+              schema:
+                type: string
+                example: Accept-Encoding
+            Content-Encoding:
+              schema:
+                type: string
+                example: gzip
+            Content-Length:
+              schema:
+                type: integer
+                example: '403'
+            Connection:
+              schema:
+                type: string
+                example: close
+            Content-Type:
+              schema:
+                type: string
+                example: application/json
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                id: 3601620
+                parent_id: 12528
+                parent_type: trap_scoutings
+                sample_number: 1
+                waypoint_kind: picture
+                lat: '-32.94674683'
+                lon: '-60.66646499'
+                accuracy: '0.000'
+                observations: null
+                file_name: image-tomichicharrita-25912-71744-854.jpg
+                firebase_storage_url: >-
+                  https://firebasestorage.googleapis.com:443/v0/b/project-6552708135977266275.appspot.com/o/waypoints%2F59803%2F72034%2Fimage-tomichicharrita-25912-71744-854.jpg?alt=media&token=34139405-945a-4197-966f-518603e6e5a9
+                date: '2025-09-12T07:17:44-03:00'
+                active: true
+                created_at: '2025-09-12T07:17:58-03:00'
+                modified_at: '2025-09-12T07:17:58-03:00'
+                deleted_at: null
+        '404':
+          description: Not Found
+          headers:
+            Date:
+              schema:
+                type: string
+                example: Thu, 25 Sep 2025 18:01:10 GMT
+            Server:
+              schema:
+                type: string
+                example: Apache/2.4.54 (Debian)
+            X-Powered-By:
+              schema:
+                type: string
+                example: PHP/7.4.33
+            Cache-Control:
+              schema:
+                type: string
+                example: no-cache, private
+            X-Debug-Token:
+              schema:
+                type: string
+                example: edf749
+            X-Debug-Token-Link:
+              schema:
+                type: string
+                example: http://localhost:8080/app_dev.php/_profiler/edf749
+            Content-Length:
+              schema:
+                type: integer
+                example: '1287'
+            Connection:
+              schema:
+                type: string
+                example: close
+            Content-Type:
+              schema:
+                type: string
+                example: application/json
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                error:
+                  code: 404
+                  message: Waypoint con id 99999 no encontrado
+                  exception:
+                    - file: >-
+                        /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/HttpKernel.php
+                      line: 151
+                      function: detail
+                      class: >-
+                        Kodear\ApiBundle\Controller\v3\ThirdParty\WaypointsController
+                      type: '->'
+                      args:
+                        - attributes: {}
+                          request: {}
+                          query: {}
+                          server: {}
+                          files: {}
+                          cookies: {}
+                          headers: {}
+                        - 99999
                     - file: >-
                         /var/www/html/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/HttpKernel.php
                       line: 68
