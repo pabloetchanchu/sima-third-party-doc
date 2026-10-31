@@ -75,4 +75,8 @@ for (const d of domains) {
   body += '\n</Note>\n';
   fs.writeFileSync(path.join(outDir, `version-${d.slug}.mdx`), body);
 }
+const keep = new Set(domains.map((d) => `version-${d.slug}.mdx`).concat(['versions-summary.mdx', 'versions-routes.mdx']));
+for (const f of fs.readdirSync(outDir)) {
+  if (/^version-.*\.mdx$/.test(f) && !keep.has(f)) { fs.unlinkSync(path.join(outDir, f)); console.log('snippet obsoleto eliminado: ' + f); }
+}
 console.log(`snippets generados: ${domains.length} dominios`);

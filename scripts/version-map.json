@@ -62,7 +62,9 @@
       "slug": "lotes",
       "resources": [
         "plots",
-        "plot_states"
+        "plot_states",
+        "external_systems",
+        "external_plots_associations"
       ]
     },
     {
@@ -73,14 +75,6 @@
         "master_campaigns",
         "master_campaign_cycles",
         "planting_times"
-      ]
-    },
-    {
-      "name": "Lotes externos",
-      "slug": "lotes-externos",
-      "resources": [
-        "external_systems",
-        "external_plots_associations"
       ]
     },
     {

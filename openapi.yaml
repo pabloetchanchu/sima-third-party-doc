@@ -15,7 +15,6 @@ tags:
   - name: Establecimientos
   - name: Lotes
   - name: Campañas
-  - name: Lotes externos
   - name: Datos maestros
   - name: Depósitos
   - name: Scouting y Monitoreo
@@ -17114,6 +17113,289 @@ paths:
       x-sima-status: legacy-only
       x-sima-domain: Establecimientos
       x-sima-slug: establecimientos
+  /api/v3/third_party/external_plots_associations:
+    get:
+      tags:
+        - Lotes
+      summary: Asociaciones de lotes externos · Listar · v3
+      description: |-
+        **Versión:** v3 · Recomendada
+
+        Retorna asociaciones entre lotes SIMA y códigos externos de sistemas de integración. Parámetros: id, plot_id, system_id, external_code, external_reference, page, size, created_at_from, created_at_to, updated_at_from, updated_at_to, deleted_at_from, deleted_at_to, active. Requiere permiso LIST sobre Plot.
+      parameters:
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: X-SIMA-SYSTEM-ID
+          in: header
+          schema:
+            type: string
+          example: "{{system_id}}"
+        - name: X-SIMA-APIKEY
+          in: header
+          schema:
+            type: string
+          example: "{{new_api_key}}"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                example-0:
+                  summary: "Ejemplo: Básico (sin params, page=1, size=10 por defecto)"
+                  value:
+                    items:
+                      - id: 1
+                        system_id: 1
+                        external_code: EXT-001
+                        external_reference: REF-LOTE-A
+                        created_at: 2025-01-15T10:30:00+00:00
+                        modified_at: 2025-01-15T10:30:00+00:00
+                        deleted_at: null
+                        active: true
+                      - id: 2
+                        system_id: 1
+                        external_code: EXT-002
+                        external_reference: REF-LOTE-B
+                        created_at: 2025-01-16T14:00:00+00:00
+                        modified_at: 2025-01-16T14:00:00+00:00
+                        deleted_at: null
+                        active: true
+                    current_page: 1
+                    next_page: 1
+                    total_pages: 1
+                    total_items: 2
+                example-1:
+                  summary: "Ejemplo: Con filtros (plot_id, system_id)"
+                  value:
+                    items:
+                      - id: 1
+                        system_id: 1
+                        external_code: EXT-001
+                        external_reference: REF-LOTE-A
+                        created_at: 2025-01-15T10:30:00+00:00
+                        modified_at: 2025-01-15T10:30:00+00:00
+                        deleted_at: null
+                        active: true
+                    current_page: 1
+                    next_page: 1
+                    total_pages: 1
+                    total_items: 1
+                example-2:
+                  summary: "Ejemplo: Con rango de fechas (created_at_from, created_at_to)"
+                  value:
+                    items:
+                      - id: 1
+                        system_id: 1
+                        external_code: EXT-001
+                        external_reference: REF-LOTE-A
+                        created_at: 2025-01-15T10:30:00+00:00
+                        modified_at: 2025-01-15T10:30:00+00:00
+                        deleted_at: null
+                        active: true
+                    current_page: 1
+                    next_page: 1
+                    total_pages: 1
+                    total_items: 1
+                example-3:
+                  summary: "Ejemplo: Con todos los filtros"
+                  value:
+                    items:
+                      - id: 1
+                        system_id: 1
+                        external_code: EXT-001
+                        external_reference: REF-LOTE-A
+                        created_at: 2025-01-15T10:30:00+00:00
+                        modified_at: 2025-01-15T10:30:00+00:00
+                        deleted_at: null
+                        active: true
+                    current_page: 1
+                    next_page: 1
+                    total_pages: 1
+                    total_items: 1
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                error:
+                  code: validation.invalid_plot_id
+                  message: El parámetro plot_id es inválido
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                error:
+                  code: authentication.required
+                  message: API Key es requerida
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                error:
+                  code: access.denied
+                  message: No tiene permisos para listar asociaciones de lotes externos
+      x-sima-summary: List
+      x-sima-version: 3
+      x-sima-integration: false
+      x-sima-status: recommended
+      x-sima-domain: Lotes
+      x-sima-slug: lotes
+  /api/v3/third_party/external_systems:
+    get:
+      tags:
+        - Lotes
+      summary: Sistemas externos · Listar · v3
+      description: |-
+        **Versión:** v3 · Recomendada
+
+        Retorna la lista de sistemas externos disponibles para integración Third Party. Parámetros: page (default 1), size (default 10, máximo 500). Si size > 500 la API responde HTTP 400. Requiere permiso LIST sobre System.
+      parameters:
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: X-SIMA-SYSTEM-ID
+          in: header
+          schema:
+            type: string
+          example: "{{system_id}}"
+        - name: X-SIMA-APIKEY
+          in: header
+          schema:
+            type: string
+          example: "{{new_api_key}}"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                example-0:
+                  summary: "Ejemplo: Básico (sin params, page=1, size=10 por defecto)"
+                  value:
+                    items:
+                      - id: 1
+                        name: Sistema A
+                      - id: 2
+                        name: Sistema B
+                    current_page: 1
+                    next_page: 1
+                    total_pages: 1
+                    total_items: 2
+                example-1:
+                  summary: "Ejemplo: Con filtros (page y size)"
+                  value:
+                    items:
+                      - id: 1
+                        name: Sistema A
+                      - id: 2
+                        name: Sistema B
+                      - id: 3
+                        name: Sistema C
+                      - id: 4
+                        name: Sistema D
+                      - id: 5
+                        name: Sistema E
+                    current_page: 1
+                    next_page: 2
+                    total_pages: 3
+                    total_items: 15
+                example-2:
+                  summary: "Ejemplo: Con paginación (page=2)"
+                  value:
+                    items:
+                      - id: 11
+                        name: Sistema K
+                      - id: 12
+                        name: Sistema L
+                    current_page: 2
+                    next_page: 2
+                    total_pages: 2
+                    total_items: 12
+                example-3:
+                  summary: "Ejemplo: Con todos los filtros (page, size)"
+                  value:
+                    items:
+                      - id: 1
+                        name: Sistema A
+                      - id: 2
+                        name: Sistema B
+                    current_page: 1
+                    next_page: 1
+                    total_pages: 1
+                    total_items: 2
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                example-0:
+                  summary: "Error: Validación - page inválido"
+                  value:
+                    error:
+                      code: validation.invalid_page
+                      message: El parámetro page es inválido
+                example-1:
+                  summary: "Error: Validación - size mayor a 500"
+                  value:
+                    error:
+                      code: 400
+                      message: El parámetro size no puede ser mayor a 500.
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                error:
+                  code: authentication.required
+                  message: API Key es requerida
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+              example:
+                error:
+                  code: access.denied
+                  message: No tiene permisos para listar sistemas
+      x-sima-summary: List
+      x-sima-version: 3
+      x-sima-integration: false
+      x-sima-status: recommended
+      x-sima-domain: Lotes
+      x-sima-slug: lotes
   /api/v3/third_party/plot_states:
     get:
       tags:
@@ -20053,289 +20335,6 @@ paths:
       x-sima-status: legacy-only
       x-sima-domain: Campañas
       x-sima-slug: campanas
-  /api/v3/third_party/external_plots_associations:
-    get:
-      tags:
-        - Lotes externos
-      summary: Asociaciones de lotes externos · Listar · v3
-      description: |-
-        **Versión:** v3 · Recomendada
-
-        Retorna asociaciones entre lotes SIMA y códigos externos de sistemas de integración. Parámetros: id, plot_id, system_id, external_code, external_reference, page, size, created_at_from, created_at_to, updated_at_from, updated_at_to, deleted_at_from, deleted_at_to, active. Requiere permiso LIST sobre Plot.
-      parameters:
-        - name: Content-Type
-          in: header
-          schema:
-            type: string
-          example: application/json
-        - name: Accept
-          in: header
-          schema:
-            type: string
-          example: application/json
-        - name: X-SIMA-SYSTEM-ID
-          in: header
-          schema:
-            type: string
-          example: "{{system_id}}"
-        - name: X-SIMA-APIKEY
-          in: header
-          schema:
-            type: string
-          example: "{{new_api_key}}"
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-              examples:
-                example-0:
-                  summary: "Ejemplo: Básico (sin params, page=1, size=10 por defecto)"
-                  value:
-                    items:
-                      - id: 1
-                        system_id: 1
-                        external_code: EXT-001
-                        external_reference: REF-LOTE-A
-                        created_at: 2025-01-15T10:30:00+00:00
-                        modified_at: 2025-01-15T10:30:00+00:00
-                        deleted_at: null
-                        active: true
-                      - id: 2
-                        system_id: 1
-                        external_code: EXT-002
-                        external_reference: REF-LOTE-B
-                        created_at: 2025-01-16T14:00:00+00:00
-                        modified_at: 2025-01-16T14:00:00+00:00
-                        deleted_at: null
-                        active: true
-                    current_page: 1
-                    next_page: 1
-                    total_pages: 1
-                    total_items: 2
-                example-1:
-                  summary: "Ejemplo: Con filtros (plot_id, system_id)"
-                  value:
-                    items:
-                      - id: 1
-                        system_id: 1
-                        external_code: EXT-001
-                        external_reference: REF-LOTE-A
-                        created_at: 2025-01-15T10:30:00+00:00
-                        modified_at: 2025-01-15T10:30:00+00:00
-                        deleted_at: null
-                        active: true
-                    current_page: 1
-                    next_page: 1
-                    total_pages: 1
-                    total_items: 1
-                example-2:
-                  summary: "Ejemplo: Con rango de fechas (created_at_from, created_at_to)"
-                  value:
-                    items:
-                      - id: 1
-                        system_id: 1
-                        external_code: EXT-001
-                        external_reference: REF-LOTE-A
-                        created_at: 2025-01-15T10:30:00+00:00
-                        modified_at: 2025-01-15T10:30:00+00:00
-                        deleted_at: null
-                        active: true
-                    current_page: 1
-                    next_page: 1
-                    total_pages: 1
-                    total_items: 1
-                example-3:
-                  summary: "Ejemplo: Con todos los filtros"
-                  value:
-                    items:
-                      - id: 1
-                        system_id: 1
-                        external_code: EXT-001
-                        external_reference: REF-LOTE-A
-                        created_at: 2025-01-15T10:30:00+00:00
-                        modified_at: 2025-01-15T10:30:00+00:00
-                        deleted_at: null
-                        active: true
-                    current_page: 1
-                    next_page: 1
-                    total_pages: 1
-                    total_items: 1
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                error:
-                  code: validation.invalid_plot_id
-                  message: El parámetro plot_id es inválido
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                error:
-                  code: authentication.required
-                  message: API Key es requerida
-        "403":
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                error:
-                  code: access.denied
-                  message: No tiene permisos para listar asociaciones de lotes externos
-      x-sima-summary: List
-      x-sima-version: 3
-      x-sima-integration: false
-      x-sima-status: recommended
-      x-sima-domain: Lotes externos
-      x-sima-slug: lotes-externos
-  /api/v3/third_party/external_systems:
-    get:
-      tags:
-        - Lotes externos
-      summary: Sistemas externos · Listar · v3
-      description: |-
-        **Versión:** v3 · Recomendada
-
-        Retorna la lista de sistemas externos disponibles para integración Third Party. Parámetros: page (default 1), size (default 10, máximo 500). Si size > 500 la API responde HTTP 400. Requiere permiso LIST sobre System.
-      parameters:
-        - name: Content-Type
-          in: header
-          schema:
-            type: string
-          example: application/json
-        - name: Accept
-          in: header
-          schema:
-            type: string
-          example: application/json
-        - name: X-SIMA-SYSTEM-ID
-          in: header
-          schema:
-            type: string
-          example: "{{system_id}}"
-        - name: X-SIMA-APIKEY
-          in: header
-          schema:
-            type: string
-          example: "{{new_api_key}}"
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-              examples:
-                example-0:
-                  summary: "Ejemplo: Básico (sin params, page=1, size=10 por defecto)"
-                  value:
-                    items:
-                      - id: 1
-                        name: Sistema A
-                      - id: 2
-                        name: Sistema B
-                    current_page: 1
-                    next_page: 1
-                    total_pages: 1
-                    total_items: 2
-                example-1:
-                  summary: "Ejemplo: Con filtros (page y size)"
-                  value:
-                    items:
-                      - id: 1
-                        name: Sistema A
-                      - id: 2
-                        name: Sistema B
-                      - id: 3
-                        name: Sistema C
-                      - id: 4
-                        name: Sistema D
-                      - id: 5
-                        name: Sistema E
-                    current_page: 1
-                    next_page: 2
-                    total_pages: 3
-                    total_items: 15
-                example-2:
-                  summary: "Ejemplo: Con paginación (page=2)"
-                  value:
-                    items:
-                      - id: 11
-                        name: Sistema K
-                      - id: 12
-                        name: Sistema L
-                    current_page: 2
-                    next_page: 2
-                    total_pages: 2
-                    total_items: 12
-                example-3:
-                  summary: "Ejemplo: Con todos los filtros (page, size)"
-                  value:
-                    items:
-                      - id: 1
-                        name: Sistema A
-                      - id: 2
-                        name: Sistema B
-                    current_page: 1
-                    next_page: 1
-                    total_pages: 1
-                    total_items: 2
-        "400":
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                type: object
-              examples:
-                example-0:
-                  summary: "Error: Validación - page inválido"
-                  value:
-                    error:
-                      code: validation.invalid_page
-                      message: El parámetro page es inválido
-                example-1:
-                  summary: "Error: Validación - size mayor a 500"
-                  value:
-                    error:
-                      code: 400
-                      message: El parámetro size no puede ser mayor a 500.
-        "401":
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                error:
-                  code: authentication.required
-                  message: API Key es requerida
-        "403":
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                type: object
-              example:
-                error:
-                  code: access.denied
-                  message: No tiene permisos para listar sistemas
-      x-sima-summary: List
-      x-sima-version: 3
-      x-sima-integration: false
-      x-sima-status: recommended
-      x-sima-domain: Lotes externos
-      x-sima-slug: lotes-externos
   /api/v3/third_party/applicators:
     get:
       tags:
