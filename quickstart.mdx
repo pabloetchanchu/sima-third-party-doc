@@ -83,14 +83,14 @@ Con el token, consultá la lista de Establecimientos para verificar que todo fun
 
 <CodeGroup>
 ```bash curl
-curl -X GET https://api.qa.sima.ag/api/v3/establishments \
+curl -X GET https://api.qa.sima.ag/api/v3/third_party/establishments \
   -H "Accept: application/json" \
   -H "Authorization: Bearer TU_ACCESS_TOKEN" \
   -H "X-SIMA-SYSTEM-ID: 8"
 ```
 
 ```php PHP
-$response = $client->get('/api/v3/establishments', [
+$response = $client->get('/api/v3/third_party/establishments', [
     'headers' => [
         'Accept'           => 'application/json',
         'Authorization'    => 'Bearer ' . $token,
@@ -101,7 +101,7 @@ $response = $client->get('/api/v3/establishments', [
 
 ```python Python
 response = requests.get(
-    "https://api.qa.sima.ag/api/v3/establishments",
+    "https://api.qa.sima.ag/api/v3/third_party/establishments",
     headers={
         "Accept": "application/json",
         "Authorization": f"Bearer {token}",
@@ -134,6 +134,12 @@ Si recibís una lista de establecimientos (aunque sea un array vacío `[]`), tu 
   "total_items": 1
 }
 ```
+
+---
+
+<Note>
+  Fijate que el login usa **v2** y la lectura usa **v3**. Regla general: la versión más reciente de cada servicio — ver la [guía de versiones](/api-reference/versions).
+</Note>
 
 ---
 

@@ -108,6 +108,7 @@
             "pages": [
               "api-reference/overview",
               "api-reference/versions",
+              "changelog",
               "api-reference/errors-and-limits",
               "api-reference/glossary",
               "api-reference/sima-erp-glossary",

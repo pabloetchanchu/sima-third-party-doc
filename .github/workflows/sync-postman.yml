@@ -23,6 +23,12 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Guardar spec anterior (para el changelog)
+        run: git show HEAD:openapi.yaml > "$RUNNER_TEMP/prev-openapi.yaml" || true
+
+      - name: Install script dependencies
+        run: npm install --no-save yaml@2
+
       - name: Download Postman collection
         run: |
           curl -s \
@@ -40,10 +46,16 @@ jobs:
             -o p2o-options.json
           node scripts/patch-openapi.js
 
+      - name: Generar snippets de versiones y changelog
+        run: |
+          node scripts/generate-version-snippets.js
+          node scripts/update-changelog.js "$RUNNER_TEMP/prev-openapi.yaml"
+
       - name: Check for changes
         id: diff
         run: |
-          if git diff --quiet openapi.yaml 2>/dev/null; then
+          git add -N changelog.mdx snippets 2>/dev/null || true
+          if git diff --quiet -- openapi.yaml snippets changelog.mdx 2>/dev/null; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
@@ -54,6 +66,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add openapi.yaml
+          git add openapi.yaml snippets changelog.mdx
           git commit -m "chore: sync OpenAPI spec from Postman [$(date +'%Y-%m-%d')]"
           git push

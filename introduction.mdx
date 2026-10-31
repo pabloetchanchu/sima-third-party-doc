@@ -3,6 +3,8 @@ title: "Introducción"
 description: "API de Terceros de SIMA — integrá tu sistema con la plataforma de gestión agropecuaria"
 ---
 
+import VersionsSummary from '/snippets/versions-summary.mdx'
+
 ## ¿Qué es SIMA?
 
 [SIMA](https://sima.ag) — *Agricultura Conectada* — es una plataforma AgTech para gestionar toda la operación agrícola en un solo lugar: **planificación, ejecución y análisis en tiempo real**. Más de 10.000 usuarios la utilizan a diario en la región.
@@ -61,7 +63,15 @@ Esta API está diseñada para proveedores que integran con el ecosistema SIMA �
 - **Protocolo:** REST — verbos HTTP estándar (GET, POST, PUT, DELETE)
 - **Formato:** JSON para todas las solicitudes y respuestas
 - **Autenticación:** Basada en tokens via `POST /api/v2/login`
-- **Versionado:** Endpoints en `v1`, `v2` y `v3` — consultá la [guía de versiones](/api-reference/versions) para saber cuál usar
+- **Versionado:** conviven `v1`, `v2` y `v3`. Usá siempre la **más reciente** de cada servicio (tabla abajo) — detalle en la [guía de versiones](/api-reference/versions)
+
+## Qué versión usar
+
+<VersionsSummary />
+
+<Info>
+  Los endpoints deprecados siguen funcionando pero se muestran tachados en la referencia. Mirá las novedades en el [changelog](/changelog).
+</Info>
 
 ## Entornos
 

@@ -1,0 +1,29 @@
+{
+  "_doc": "Fuente única para agrupar el spec por dominio. Los recursos salen del path (no de las carpetas de Postman). Si aparece un recurso que no está acá, el Action falla y avisa.",
+  "legacyGroup": "Legacy (reemplazados por v3)",
+  "exclude": {
+    "resources": ["assignments"],
+    "pathContains": ["/_profiler"]
+  },
+  "resourceAlias": {
+    "workOrders": "work_orders",
+    "workOrdersGroup": "work_orders_group"
+  },
+  "keepAsRecommended": ["login", "refresh", "workOrders", "workOrdersGroup"],
+  "domains": [
+    { "name": "Autenticación", "slug": "autenticacion", "resources": ["login", "refresh"] },
+    { "name": "Órdenes de Trabajo", "slug": "ordenes-de-trabajo", "resources": ["work_orders", "work_orders_group", "workOrders", "workOrdersGroup", "activity_statuses", "application_order_labour_types", "work_order_labour_type_attributes", "work_order_labour_type_categories"] },
+    { "name": "Productores", "slug": "productores", "resources": ["farmers"] },
+    { "name": "Establecimientos", "slug": "establecimientos", "resources": ["establishments", "establishment_contours"] },
+    { "name": "Lotes", "slug": "lotes", "resources": ["plots", "plot_states"] },
+    { "name": "Campañas", "slug": "campanas", "resources": ["campaigns", "master_campaigns", "master_campaign_cycles", "planting_times"] },
+    { "name": "Lotes externos", "slug": "lotes-externos", "resources": ["external_systems", "external_plots_associations"] },
+    { "name": "Datos maestros", "slug": "datos-maestros", "resources": ["active_ingredients", "applicators", "companies", "components", "cultivations", "formulated_uses", "formulateds", "formulation_types", "machines", "units", "voucher_types"] },
+    { "name": "Depósitos", "slug": "depositos", "resources": ["warehouses"] },
+    { "name": "Scouting y Monitoreo", "slug": "scouting", "resources": ["scouting", "scouting_measures", "adversity", "adversity_categories", "adversity_kinds", "hydric_states", "phenological_states", "waypoints", "fertilization_control", "planting_control", "plant_stand_control"] },
+    { "name": "Avances", "slug": "avances", "resources": ["progress_report", "planting_progress", "harvest_progress"] },
+    { "name": "Silobolsas", "slug": "silobolsas", "resources": ["silobags", "silobag_campaigns", "silobag_scoutings"] },
+    { "name": "Clima e IoT", "slug": "clima-iot", "resources": ["devices", "device_events", "device_event_measure_thresholds", "device_event_protocols", "device_event_protocol_results", "device_event_samples", "device_event_sample_groups", "climatic_factors", "weather_anomaly", "weather_anomaly_types"] },
+    { "name": "Etiquetas", "slug": "etiquetas", "resources": ["tags", "tag_associations"] }
+  ]
+}

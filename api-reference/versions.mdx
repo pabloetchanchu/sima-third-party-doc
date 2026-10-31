@@ -3,6 +3,8 @@ title: "Versiones de la API"
 description: "Qué versión usar para cada recurso y por qué conviven v1, v2 y v3"
 ---
 
+import VersionsRoutes from '/snippets/versions-routes.mdx'
+
 ## Resumen
 
 La API de Terceros de SIMA expone endpoints en **tres generaciones** (`v1`, `v2`, `v3`). Para integraciones nuevas, **usá siempre la versión más reciente disponible** para cada operación. Esta página indica cuál es la ruta recomendada hoy.
@@ -27,8 +29,13 @@ La API de Terceros de SIMA expone endpoints en **tres generaciones** (`v1`, `v2`
 
 ## Rutas recomendadas por dominio
 
-| Dominio | Leer (GET) | Crear / actualizar (POST/PATCH) | Eliminar (DELETE) |
-|---|---|---|---|
+<Note>
+  Esta tabla se genera automáticamente desde la especificación y siempre muestra la versión más reciente disponible de cada servicio. Las rutas marcadas _(legacy)_ todavía no tienen equivalente en v3.
+</Note>
+
+<VersionsRoutes />
+
+---|---|---|---|
 | **Autenticación** | — | `POST /api/v2/login` | — |
 | **Órdenes de Trabajo** | `GET /api/v3/third_party/work_orders` | `POST /integration/api/v1/workOrders` | `DELETE /integration/api/v1/workOrders/{localId}` |
 | **Productores** | `GET /api/v3/third_party/farmers` | `POST/PATCH /api/v3/third_party/farmers` | `DELETE /api/v3/third_party/farmers/{id}` |
