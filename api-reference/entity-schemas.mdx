@@ -155,25 +155,25 @@ Catálogos asociados (solo lectura): `hydric_states`, `phenological_states`, `pl
 
 ## Silobolsa
 
-Lectura: `GET /api/v3/third_party/silobags` — ver [Silobolsas](/guides/silobags)
+Lectura y escritura: `GET` / `POST` / `PATCH` / `DELETE /api/v3/third_party/silobags` — ver [Silobolsas](/guides/silobags). En el alta, `code` y `silobag_campaigns` son obligatorios.
 
 | Campo | Tipo | Obligatorio | Editable | Descripción |
 |---|---|---|---|---|
 | `id` | integer | Auto | Solo lectura | ID interno |
-| `code` | string | — | Solo lectura | Código de la bolsa |
-| `silobag_longitude` | string/number | — | Solo lectura | Largo de la bolsa (m), no el GPS |
-| `latitude` / `longitude` | string | — | Solo lectura | GPS |
-| `date_extracted` | datetime | — | Solo lectura | Extracción (`null` = en uso) |
-| `rebagged` | boolean | — | Solo lectura | Reembolsada |
-| `semaphore` | integer | — | Solo lectura | `1` / `2` / `3` |
+| `code` | string | Alta | Sí | Código de la bolsa |
+| `silobag_longitude` | string/number | — | Sí | Largo de la bolsa (m), no el GPS |
+| `latitude` / `longitude` | string | — | Sí | GPS |
+| `date_extracted` | datetime | — | Sí | Extracción (`null` = en uso) |
+| `rebagged` | boolean | — | Sí | Reembolsada |
+| `semaphore` | integer | — | Sí | `1` / `2` / `3` |
 
 ### Silobag scouting
 
-`GET /api/v3/third_party/silobag_scoutings` — `silobag_id`, `scouting_type` (`1` monitoreo, `2` extracción), `semaphore_silo`, `semaphore_cereal`, `extracted_tn`.
+`GET /api/v3/third_party/silobag_scoutings` — solo lectura. `silobag_id`, `scouting_type` (`1` monitoreo, `2` extracción), `semaphore_silo`, `semaphore_cereal`, `extracted_tn`.
 
 ### Silobag campaign
 
-`GET /api/v3/third_party/silobag_campaigns` — `silobag_id`, `campaign_id`, `quantity_tn`, `grain_humidity_percent`, `grain_quality_semaphore`.
+`GET` / `POST` / `PATCH` / `DELETE /api/v3/third_party/silobag_campaigns`. En el alta, `silobag_id`, `campaign_id` y `quantity_tn` son obligatorios. También: `grain_humidity_percent`, `grain_quality_semaphore`.
 
 ---
 

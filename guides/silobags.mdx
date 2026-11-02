@@ -1,6 +1,6 @@
 ---
 title: "Silobolsas"
-description: "Cómo consultar silobolsas, monitoreos y cultivos almacenados vía la API de Terceros de SIMA"
+description: "Cómo consultar y actualizar silobolsas y cultivos almacenados, y leer monitoreos, vía la API de Terceros de SIMA"
 ---
 
 import VersionSilobolsas from '/snippets/version-silobolsas.mdx'
@@ -9,7 +9,7 @@ import VersionSilobolsas from '/snippets/version-silobolsas.mdx'
 
 ## Resumen
 
-Las silobolsas son bolsas de almacenamiento de grano en campo. SIMA registra su ubicación, estado (semáforo), cultivos asociados y el historial de **monitoreos** e **extracciones**. Sistemas de acopio, logística o ERP pueden sincronizar estos datos en solo lectura.
+Las silobolsas son bolsas de almacenamiento de grano en campo. SIMA registra su ubicación, estado (semáforo), cultivos asociados y el historial de **monitoreos** e **extracciones**. Podés crear y editar la bolsa y el vínculo con la campaña. Los monitoreos (`silobag_scoutings`) son solo lectura.
 
 <Warning>
   **Monitoreo de campo** (`scouting`) y **monitoreo de silobolsa** (`silobag_scoutings`) son dominios distintos con endpoints separados. No uses `scouting` para inspecciones de silobolsa.
@@ -35,13 +35,20 @@ Silobag (silobolsa)
 
 ---
 
-## Endpoints (v3 — solo lectura)
+## Endpoints (v3)
 
 | Operación | Método y ruta |
 |---|---|
 | Listar silobolsas | `GET /api/v3/third_party/silobags` |
 | Detalle de silobolsa | `GET /api/v3/third_party/silobags/{id}` |
+| Crear silobolsa | `POST /api/v3/third_party/silobags` |
+| Editar silobolsa | `PATCH /api/v3/third_party/silobags/{id}` |
+| Eliminar silobolsa | `DELETE /api/v3/third_party/silobags/{id}` |
 | Listar cultivos en silobolsa | `GET /api/v3/third_party/silobag_campaigns` |
+| Detalle de cultivo en silobolsa | `GET /api/v3/third_party/silobag_campaigns/{id}` |
+| Crear cultivo en silobolsa | `POST /api/v3/third_party/silobag_campaigns` |
+| Editar cultivo en silobolsa | `PATCH /api/v3/third_party/silobag_campaigns/{id}` |
+| Eliminar cultivo en silobolsa | `DELETE /api/v3/third_party/silobag_campaigns/{id}` |
 | Listar monitoreos / extracciones | `GET /api/v3/third_party/silobag_scoutings` |
 
 Filtros de auditoría v3 (listados): `updated_at_from`, `updated_at_to`, `created_at_from`, `created_at_to`, `deleted_at_from`, `deleted_at_to`, `active`, más `page` y `size`. Ver [Estrategia de sincronización](/guides/sync-strategy).
@@ -90,14 +97,33 @@ GET /api/v3/third_party/silobags
 | `code` | string | Código de la bolsa |
 | `semaphore` | int | `1` verde, `2` amarillo, `3` rojo |
 | `rebagged` | int | `1` reembolsada, `0` no |
-| `dateExtractedFrom` | datetime | Extracción desde (inclusive) |
-| `dateExtractedTo` | datetime | Extracción hasta (inclusive) |
-
-<Info>
-  Los filtros por rango de **fecha de extracción** usan nombres en **camelCase** (`dateExtractedFrom` / `dateExtractedTo`), no `date_extracted_from`. El resto de filtros de auditoría v3 siguen el patrón `updated_at_from`, etc.
-</Info>
+| `date_extracted_from` | datetime | Extracción desde (inclusive) |
+| `date_extracted_to` | datetime | Extracción hasta (inclusive) |
 
 **Paginación:** `page`, `size`. La respuesta incluye `items`, `current_page`, `next_page`, `total_pages`, `total_items`.
+
+### Crear
+
+```
+POST /api/v3/third_party/silobags
+```
+
+Obligatorios: `code` y `silobag_campaigns` (al menos un ítem, con `campaign_id` y `quantity_tn`). Responde `201`.
+
+```json
+{
+  "code": "SB-001",
+  "latitude": "-32.93000000",
+  "longitude": "-60.65000000",
+  "silobag_longitude": 60,
+  "semaphore": 1,
+  "silobag_campaigns": [
+    { "campaign_id": 506362, "quantity_tn": 180 }
+  ]
+}
+```
+
+`PATCH /api/v3/third_party/silobags/{id}` actualiza la bolsa (`200`). `DELETE` responde `200` con `{ "data": true }`.
 
 ---
 
@@ -181,6 +207,16 @@ GET /api/v3/third_party/silobag_campaigns
 
 Para el detalle de la campaña (cultivo, lote, ciclo), combiná con `GET /api/v3/third_party/campaigns` filtrando por `campaign_id`.
 
+### Crear
+
+```
+POST /api/v3/third_party/silobag_campaigns
+```
+
+Obligatorios: `silobag_id`, `campaign_id` y `quantity_tn`. Opcionales: `grain_humidity_percent`, `grain_quality_semaphore`, `observations`. Responde `201`.
+
+`PATCH /api/v3/third_party/silobag_campaigns/{id}` y `DELETE /api/v3/third_party/silobag_campaigns/{id}` editan o dan de baja el vínculo.
+
 ---
 
 ## Valores del semáforo
@@ -224,7 +260,7 @@ GET /api/v3/third_party/silobags?semaphore=3&active=1
 
 ## Limitaciones
 
-La API de Terceros expone **solo lectura** para silobolsas, monitoreos y cultivos en bolsa. Alta y edición se hacen en la app web o móvil de SIMA. Si necesitás escritura por API, contactá [soporte@sima.ag](mailto:soporte@sima.ag).
+Los monitoreos y extracciones (`silobag_scoutings`) son **solo lectura**. Alta y edición de la bolsa y del vínculo con la campaña van por los `POST` / `PATCH` / `DELETE` de `silobags` y `silobag_campaigns`.
 
 ---
 

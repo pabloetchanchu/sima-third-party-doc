@@ -168,11 +168,7 @@ GET /api/v3/third_party/weather_anomaly_types
 GET /api/v3/third_party/weather_anomaly
 ```
 
-### Create an anomaly
-
-```
-POST /api/v3/third_party/weather_anomaly
-```
+Detalle: `GET /api/v3/third_party/weather_anomaly/{id}`. No hay alta por API de terceros.
 
 ---
 
@@ -192,7 +188,7 @@ POST /api/v3/third_party/weather_anomaly
 For rainfall and other measurements, query the units endpoint with the appropriate category:
 
 ```
-GET /api/v1/units?category=pluvio
+GET /api/v3/third_party/units?category=pluvio
 ```
 
 This returns units like `mm` for rainfall accumulation.

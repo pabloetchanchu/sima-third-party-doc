@@ -91,7 +91,8 @@
         "formulation_types",
         "machines",
         "units",
-        "voucher_types"
+        "voucher_types",
+        "commercial_base_humidities"
       ]
     },
     {
@@ -192,6 +193,7 @@
     "formulation_types": "Tipos de formulación",
     "machines": "Máquinas",
     "units": "Unidades",
+    "commercial_base_humidities": "Humedad base comercial",
     "voucher_types": "Tipos de comprobante",
     "warehouses": "Depósitos",
     "scouting": "Scouting",

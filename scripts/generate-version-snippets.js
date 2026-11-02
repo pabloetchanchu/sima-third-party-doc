@@ -68,8 +68,20 @@ fs.writeFileSync(path.join(outDir, 'versions-routes.mdx'), routes);
 
 /* --- por dominio --- */
 for (const d of domains) {
-  const legacy = d.all.filter((o) => o.status === 'legacy-only');
-  const res = [...new Set(legacy.map((o) => (V.parsePath(o.path) || {}).resource))].filter(Boolean);
+  const byResource = new Map();
+  for (const o of d.all) {
+    const resource = (V.parsePath(o.path) || {}).resource;
+    if (!resource) continue;
+    if (!byResource.has(resource)) byResource.set(resource, []);
+    byResource.get(resource).push(o);
+  }
+  const res = [...byResource.entries()]
+    .filter(([, resourceOps]) => {
+      const hasV3 = resourceOps.some((o) => Number(o.version) === 3 && o.status !== 'legacy-only');
+      const hasLegacyOnly = resourceOps.some((o) => o.status === 'legacy-only');
+      return hasLegacyOnly && !hasV3;
+    })
+    .map(([resource]) => resource);
   let body = HEADER + `<Note>\n  **Versiones recomendadas** · Lectura: ${badges(d.read)} · Escritura: ${badges(d.write)}`;
   if (res.length) body += `\n\n  Sin equivalente v3 todavía (legacy): ${res.slice(0, 8).map((r) => `\`${r}\``).join(', ')}${res.length > 8 ? '…' : ''}`;
   body += '\n</Note>\n';

@@ -28,10 +28,10 @@ Cada Orden de Trabajo tiene tres secciones:
 | Sección | Descripción |
 |---|---|
 | `header` | Información general: nombre, fecha, estado, empresa, tipo de comprobante |
-| `supplies` | Aplicaciones de agroquímicos — formulado, área y cantidad por cultivo |
-| `labours` | Labores — aplicadores, contratistas, máquinas por cultivo |
+| `supplies` | Aplicaciones de agroquímicos — formulado, área y cantidad por campaña |
+| `labours` | Labores — aplicadores, contratistas, máquinas por campaña |
 
-Cada línea de supply o labour está vinculada a un **cultivo** (`cultivation.local_id`), que asocia la operación a una combinación específica de lote + campaña + cultivo.
+Cada línea de supply o labour va ligada a una **campaña**. En el protocolo el campo se llama `cultivation.local_id` y lleva el id de `campaigns`, no el del catálogo de especies (`cultivations`).
 
 ---
 
@@ -41,10 +41,10 @@ Antes de crear una OT, confirmá que tenés IDs para:
 
 <Steps>
   <Step title="Empresa">
-    El contexto de sociedad. Obtenelo de la respuesta del login (`society.id`) o via `GET /api/v3/third_party/companies`.
+    El contexto de sociedad. Obtenelo de la respuesta del login (`society.id`). El listado de sociedades es `GET /api/v2/third_party/companies` (no hay v3).
   </Step>
-  <Step title="Cultivo">
-    La combinación de lote + campaña + cultivo que es objetivo de la operación. Obtenelo via `GET /api/v3/third_party/cultivations`. Cada línea de supply y labour necesita un `cultivation_id`.
+  <Step title="Campaña">
+    El id de la campaña del lote (`GET /api/v3/third_party/campaigns`). En cada línea de supply y labour va en `cultivation.local_id`.
   </Step>
   <Step title="Formulados (para supplies)">
     El producto agroquímico. Obtenés los IDs de `GET /api/v3/third_party/formulateds`.
@@ -71,7 +71,7 @@ GET /api/v3/third_party/work_orders
 | `updated_at_from` | datetime | Detectar cambios desde la última sincronización |
 | `updated_at_to` | datetime | Límite superior para detección de cambios |
 | `state` | string | `confirmed` o `pending` |
-| `cultivation_id` | int | Filtrar por cultivo |
+| `cultivation_id` | int | Id de la campaña (`campaigns.id`). El nombre del parámetro es el del protocolo |
 | `formulated_id` | int | Filtrar por formulado utilizado |
 | `page` / `size` | int | Paginación (tamaño por defecto: 10) |
 

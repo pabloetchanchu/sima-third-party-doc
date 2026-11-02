@@ -22,8 +22,10 @@ Master data are the shared catalogs that Work Orders reference — agrochemical 
 | Units | Read only | Global | Formulated quantities |
 | Applicators | Full CRUD (v2) / Read (v3) | Society | Labour lines in OTs |
 | Machines | Read only | Society | Labour lines in OTs |
-| Work Order Labour Types | Read only | Global | Labour type classification |
-| Work Order Labour Type Categories | Read only | Global | Labour type grouping |
+| Work Order Labour Types | CRUD (v3) | Society | Labour type classification |
+| Work Order Labour Type Categories | Read (v3) | Global | Labour type grouping |
+| Work Order Labour Type Attributes | Read (v2) | Global | Extra fields on a labour type |
+| Commercial base humidity | Read (v3) | Global | Reference humidity by country and crop |
 
 ---
 
@@ -181,7 +183,19 @@ Units are measurement units used in formulated quantities (liters, kilograms, et
 GET /api/v3/third_party/units
 ```
 
-Units are a global catalog — query once and cache locally. They rarely change.
+Units are a global catalog — query once and cache locally. They rarely change. Filter by category when you need one family, for example `GET /api/v3/third_party/units?category=pluvio`.
+
+---
+
+## Commercial base humidity
+
+Reference humidity for a crop in a country. Read only.
+
+```
+GET /api/v3/third_party/commercial_base_humidities
+```
+
+Each item includes `id`, `country_id`, `cultivation_id` (species catalog, `cultivations`) and `commercial_base_humidity`.
 
 ---
 
@@ -195,7 +209,17 @@ Labour types classify the kind of work in a labour line (spraying, seeding, harv
 GET /api/v3/third_party/application_order_labour_types
 ```
 
-**Key filters:** `active`, `updated_at_from`
+**Key filters:** `name`, `voucher_type_id`, `active`, `updated_at_from`
+
+### Create, update, delete (v3)
+
+```
+POST   /api/v3/third_party/application_order_labour_types
+PATCH  /api/v3/third_party/application_order_labour_types/{id}
+DELETE /api/v3/third_party/application_order_labour_types/{id}
+```
+
+On create, `name` and `voucher_type_id` are required. Optional: `wo_labour_type_category_id` and `wo_labour_type_attributes`. `POST` responds `201`.
 
 ### List (v2 — legacy)
 
@@ -204,7 +228,7 @@ GET /api/v2/third_party/application_order_labour_types
 ```
 
 <Info>
-  Los tipos de labor tienen un campo `wo_labour_type_category_id` que los agrupa. Consultá `GET /api/v2/third_party/work_order_labour_type_categories` para el listado de categorías (solo v2).
+  Las categorías se listan en v3: `GET /api/v3/third_party/work_order_labour_type_categories` (también hay detalle por `{id}`). Los atributos siguen solo en v2: `GET /api/v2/third_party/work_order_labour_type_attributes`.
 </Info>
 
 ---
