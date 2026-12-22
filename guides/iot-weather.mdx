@@ -43,6 +43,8 @@ Each event type is identified by a `table_code_id` — a numeric code that tells
 | `56` | Weather scouting event |
 | `57` | Weather event protocol |
 | `62` | Weather scouting protocol result |
+| `67` | Weather scouting sample |
+| `68` | Weather scouting sample group |
 
 ---
 
@@ -181,6 +183,30 @@ Detalle: `GET /api/v3/third_party/weather_anomaly/{id}`. No hay alta por API de 
 | `GET /api/v3/third_party/device_event_protocol_results` | Protocol results |
 | `GET /api/v3/third_party/device_event_measure_thresholds` | Measure thresholds catalog |
 
+### List device event samples
+
+`table_code_id` is required. For weather samples use `67`.
+
+```
+GET /api/v3/third_party/device_event_samples?table_code_id=67&page=1&size=10
+```
+
+**Filters:**
+
+| Parameter | Description |
+|---|---|
+| `table_code_id` | Required. Sample type (`67` = weather scouting sample) |
+| `id` | Exact sample ID |
+| `device_event_protocol_result_id` | Samples of one protocol result |
+| `device_event_sample_group_id` | Samples of one sample group |
+| `updated_at_from` / `updated_at_to` | Change detection (ISO8601) |
+| `created_at_from` / `created_at_to` | Creation window (ISO8601) |
+| `deleted_at_from` / `deleted_at_to` | Soft-deleted records in range |
+| `active` | Active flag (`true` / `false`) |
+| `page` / `size` | Pagination |
+
+For incremental sync, keep `table_code_id` and add `updated_at_from` with your last sync timestamp. See [Estrategia de sincronización](/guides/sync-strategy).
+
 ---
 
 ## Units for IoT measurements
@@ -200,7 +226,7 @@ This returns units like `mm` for rainfall accumulation.
 For automatic sensors sending readings continuously:
 
 - **Push model** (recommended): POST a new device event each time a reading is taken
-- **Pull model**: use `updated_at_from` on `device_events` to detect new readings from other systems
+- **Pull model**: use `updated_at_from` on `device_events` and `device_event_samples` (`table_code_id=67`) to detect new readings from other systems
 - For daily rain gauges: one POST per day per device, at the end of the measurement period
 
 ---

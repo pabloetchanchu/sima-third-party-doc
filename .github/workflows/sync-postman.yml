@@ -40,7 +40,7 @@ jobs:
 
       - name: Convert to OpenAPI spec
         run: |
-          echo '{"defaultTag": "SIMA Third-Party API"}' > p2o-options.json
+          echo '{"defaultTag": "SIMA Third-Party API", "disabledParams": {"includeQuery": true}}' > p2o-options.json
           npx --yes postman-to-openapi@3 postman-collection.json \
             -f openapi.yaml \
             -o p2o-options.json
