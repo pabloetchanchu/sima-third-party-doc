@@ -21404,6 +21404,169 @@ paths:
       x-sima-status: recommended
       x-sima-domain: Datos maestros
       x-sima-slug: datos-maestros
+    post:
+      tags:
+        - Datos maestros
+      summary: Formulados · Crear · v3
+      description: |-
+        **Versión:** v3 · Recomendada
+
+        Alta formulado propio TP v3 (api_integrated). society_id del token. Body allow-list sin external_code en catálogo. 201 `{"id"}`.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                commercial_brand: Propio TP {{$guid}}
+                alias: propio-tp
+                company_id: 3
+                formulated_use_id: 14
+                unit_id: 8
+                formulation_type_id: 4
+                toxicological_class: III
+                active_ingredients:
+                  - active_ingredient_id: 7
+                    concentration: "48"
+      parameters:
+        - name: X-SIMA-APIKEY
+          in: header
+          schema:
+            type: string
+          example: "{{new_api_key}}"
+        - name: X-SIMA-SYSTEM-ID
+          in: header
+          schema:
+            type: string
+          example: "{{system_id}}"
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+      x-sima-summary: Create
+      x-sima-version: 3
+      x-sima-integration: false
+      x-sima-status: recommended
+      x-sima-domain: Datos maestros
+      x-sima-slug: datos-maestros
+  /api/v3/third_party/formulateds/{new_formulated}:
+    patch:
+      tags:
+        - Datos maestros
+      summary: Formulados · Editar · v3
+      description: |-
+        **Versión:** v3 · Recomendada
+
+        Edición formulado propio TP v3. Lista blanca de atributos; formulados verificados/catálogo restringidos. 200 `{"id"}`.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                commercial_brand: Propio TP Updated {{$guid}}
+                alias: propio-tp-upd
+                company_id: 3
+                formulated_use_id: 14
+                unit_id: 8
+                formulation_type_id: 4
+                toxicological_class: III
+                active_ingredients:
+                  - active_ingredient_id: 7
+                    concentration: "50"
+      parameters:
+        - name: X-SIMA-APIKEY
+          in: header
+          schema:
+            type: string
+          example: "{{new_api_key}}"
+        - name: X-SIMA-SYSTEM-ID
+          in: header
+          schema:
+            type: string
+          example: "{{system_id}}"
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: new_formulated
+          in: path
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+      x-sima-summary: Edit
+      x-sima-version: 3
+      x-sima-integration: false
+      x-sima-status: recommended
+      x-sima-domain: Datos maestros
+      x-sima-slug: datos-maestros
+    delete:
+      tags:
+        - Datos maestros
+      summary: Formulados · Eliminar · v3
+      description: |-
+        **Versión:** v3 · Recomendada
+
+        Baja formulado propio TP v3. 204 sin cuerpo si aplica; 403/422 si no es propio o está restringido.
+      parameters:
+        - name: X-SIMA-APIKEY
+          in: header
+          schema:
+            type: string
+          example: "{{new_api_key}}"
+        - name: X-SIMA-SYSTEM-ID
+          in: header
+          schema:
+            type: string
+          example: "{{system_id}}"
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: new_formulated
+          in: path
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+      x-sima-summary: Delete
+      x-sima-version: 3
+      x-sima-integration: false
+      x-sima-status: recommended
+      x-sima-domain: Datos maestros
+      x-sima-slug: datos-maestros
   /api/v3/third_party/machines:
     get:
       tags:
